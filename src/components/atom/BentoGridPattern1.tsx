@@ -19,16 +19,24 @@ const BentoGridPattern1 = ({
     >
       <img
         src={cardImg}
-        alt="feature"
+        alt=""
+        loading="lazy"
+        decoding="async"
         className={`absolute inset-0 w-full h-[60%] object-contain ${imgClasses}`}
       />
 
-      <div className="absolute inset-0 bg-gradient-to-t from-white/20 to-transparent" />
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-white/20 to-transparent"
+        aria-hidden="true"
+      />
 
       <div className="relative z-10">
         <h2 className="text-xl sm:text-2xl md:text-4xl font-extrabold text-gray-900 leading-tight">
-          <span className="block">{cardHeading[0]}</span>
-          <span className="block">{cardHeading[1]}</span>
+          {cardHeading.map((line) => (
+            <span key={line} className="block">
+              {line}{" "}
+            </span>
+          ))}
         </h2>
 
         <p className="mt-3 text-xs sm:text-sm md:text-base text-gray-700">

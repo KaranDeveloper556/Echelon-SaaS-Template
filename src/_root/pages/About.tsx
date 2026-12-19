@@ -4,22 +4,21 @@ import {
   CTA,
   Team,
   Testimonial,
-  FAQs
+  FAQs,
 } from "../../components";
+import usePageMeta from "../../utils/usePageMeta";
 
 const About = () => {
+  usePageMeta("about");
+
   return (
     <>
-      <header>
-        <AboutHeroSection />
-      </header>
-      <main>
-        <LogosMarque />
-        <Team />
-        <Testimonial />
-        <FAQs />
-        <CTA />
-      </main>
+      <AboutHeroSection />
+      <LogosMarque />
+      <Team />
+      <Testimonial />
+      <FAQs />
+      <CTA />
     </>
   );
 };

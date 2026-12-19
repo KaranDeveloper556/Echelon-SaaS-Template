@@ -1,14 +1,15 @@
 import gsap from "gsap";
 import { useEffect, useRef } from "react";
+import ActionElement, { type ActionProps } from "./ActionElement";
 
-interface ButtonProps {
+interface ButtonProps extends ActionProps {
   value: React.ReactNode;
-  classes?: String;
+  classes?: string;
 }
 
-const Button = ({ value, classes }: ButtonProps) => {
-  const btnRef = useRef<HTMLButtonElement | null>(null);
-  const innerBtnRef = useRef<HTMLDivElement | null>(null);
+const Button = ({ value, classes = "", ...action }: ButtonProps) => {
+  const btnRef = useRef<HTMLElement | null>(null);
+  const innerBtnRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
     const btn = btnRef.current;
@@ -58,20 +59,22 @@ const Button = ({ value, classes }: ButtonProps) => {
   }, []);
 
   return (
-    <button
-      ref={btnRef}
-      type="button"
-      className={`relative p-1 bg-gradient-to-tr from-secondary-700 via-black/90 to-secondary-700 shadow-lg transition-all text-center cursor-pointer rounded-[10px] ${classes}`}
+    <ActionElement
+      {...action}
+      elementRef={(el) => {
+        btnRef.current = el;
+      }}
+      className={`relative inline-block p-1 bg-gradient-to-tr from-secondary-700 via-black/90 to-secondary-700 shadow-lg transition-all text-center cursor-pointer rounded-[10px] ${classes}`}
     >
-      <div
+      <span
         ref={innerBtnRef}
         className="
-          bg-gradient-to-tr from-secondary-400 via-white/90 to-secondary-400 text-black font-heading font-bold px-3 sm:px-7 py-1 sm:py-2 transition-all rounded-[6px] text-sm sm:text-lg md:text-xl
+          block bg-gradient-to-tr from-secondary-400 via-white/90 to-secondary-400 text-black font-heading font-bold px-3 sm:px-7 py-1 sm:py-2 transition-all rounded-[6px] text-sm sm:text-lg md:text-xl
         "
       >
         {value}
-      </div>
-    </button>
+      </span>
+    </ActionElement>
   );
 };
 

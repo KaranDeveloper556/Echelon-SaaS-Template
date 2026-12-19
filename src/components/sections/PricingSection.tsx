@@ -1,131 +1,47 @@
-import { Pricing_Card, SectionHeading } from "../index";
+import { useState } from "react";
+import { PricingCard, SectionHeading } from "../index";
+import type { FeatureItem } from "../molecules/PricingCard";
+import { siteContent } from "../../content/siteContent";
+import { fill, withQueryParam } from "../../utils/content";
+
+type Billing = "monthly" | "yearly";
+
+const { pricing, settings } = siteContent;
+
+// Card colors you can pick per plan in siteContent.pricing.plans[].color.
+const planColors: Record<string, { from: string; via: string; to: string }> = {
+  purple: { from: "from-primary-400", via: "via-black", to: "to-primary-400" },
+  lime: {
+    from: "from-secondary-600",
+    via: "via-black",
+    to: "to-secondary-600",
+  },
+};
+
+type FeatureRow = (typeof pricing.features)[number];
+
+// Turns the shared feature rows into the list for one plan.
+const featuresForPlan = (planId: string): FeatureItem[] =>
+  pricing.features.map((row: FeatureRow) => {
+    if ("text" in row && row.text) {
+      const name = (row.text as Record<string, string>)[planId];
+      return { name: name ?? "", included: Boolean(name) };
+    }
+    const { name, plans } = row as { name: string; plans: string[] };
+    return { name, included: plans.includes(planId) };
+  });
+
+const formatMoney = (amount: number) =>
+  `${pricing.currency}${amount.toLocaleString()}`;
 
 const PricingSection = () => {
-  const pricingPlansData = [
-    {
-      id: 1,
-      planName: "Starter",
-      price: 0,
-      currency: "$",
-      period: "month",
-      subtitle:
-        "Ideal for individuals and small teams getting started with organized communication and task management.",
-      features: [
-        { name: "Unlimited personal tasks", included: true },
-        { name: "Basic team chat", included: true },
-        { name: "1 project board", included: true },
-        { name: "Up to 3 team members", included: true },
-        { name: "100MB file storage", included: true },
-        { name: "Task due dates", included: true },
-        { name: "Email notifications", included: true },
-        { name: "Mobile & web access", included: true },
-        { name: "Recurring tasks", included: false },
-        { name: "Team chat channels", included: false },
-        { name: "File sharing", included: false },
-        { name: "Advanced permissions", included: false },
-        { name: "Integrations (Slack, Drive, Notion)", included: false },
-        { name: "Automation workflows", included: false },
-        { name: "Admin dashboard", included: false },
-        { name: "Analytics & reporting", included: false },
-        { name: "Priority support", included: false },
-      ],
-      services: [
-        "Task Management",
-        "Basic Chat",
-        "Kanban Board",
-        "Light Notifications",
-        "Mobile App Support",
-      ],
-      buttonText: "Start Free",
-      gradientFrom: "from-primary-400",
-      gradientVia: "via-black",
-      gradientTo: "to-primary-400",
-    },
+  const [billing, setBilling] = useState<Billing>("monthly");
+  const [showAllFeatures, setShowAllFeatures] = useState(false);
 
-    {
-      id: 2,
-      planName: "Team",
-      price: 15,
-      currency: "$",
-      period: "month",
-      subtitle:
-        "Built for small teams that want clarity and speed without switching between multiple apps.",
-      features: [
-        { name: "Unlimited personal tasks", included: true },
-        { name: "Basic team chat", included: true },
-        { name: "1 project board", included: true },
-        { name: "Up to 3 team members", included: true },
-        { name: "100MB file storage", included: true },
-        { name: "Task due dates", included: true },
-        { name: "Email notifications", included: true },
-        { name: "Mobile & web access", included: true },
-        { name: "Recurring tasks", included: true },
-        { name: "Team chat channels", included: true },
-        { name: "File sharing", included: true },
-        { name: "Advanced permissions", included: true },
-        { name: "Integrations (Slack, Drive, Notion)", included: true },
-        { name: "Automation workflows", included: false },
-        { name: "Admin dashboard", included: false },
-        { name: "Analytics & reporting", included: false },
-        { name: "Priority support", included: false },
-      ],
-      services: [
-        "Team Collaboration",
-        "Chat Channels",
-        "File Sharing",
-        "Daily Workflows",
-        "Calendar Sync",
-        "Project Reporting",
-        "Light Integrations",
-      ],
-      buttonText: "Get Started",
-      gradientFrom: "from-secondary-600",
-      gradientVia: "via-black",
-      gradientTo: "to-secondary-600",
-    },
-
-    {
-      id: 3,
-      planName: "Growth",
-      price: 39,
-      currency: "$",
-      period: "month",
-      subtitle:
-        "For fast-moving teams and startups that need a centralized hub for all communication and task operations.",
-      features: [
-        { name: "Unlimited personal tasks", included: true },
-        { name: "Basic team chat", included: true },
-        { name: "1 project board", included: true },
-        { name: "Up to 3 team members", included: true },
-        { name: "100MB file storage", included: true },
-        { name: "Task due dates", included: true },
-        { name: "Email notifications", included: true },
-        { name: "Mobile & web access", included: true },
-        { name: "Recurring tasks", included: true },
-        { name: "Team chat channels", included: true },
-        { name: "File sharing", included: true },
-        { name: "Advanced permissions", included: true },
-        { name: "Integrations (Slack, Drive, Notion)", included: true },
-        { name: "Automation workflows", included: true },
-        { name: "Admin dashboard", included: true },
-        { name: "Analytics & reporting", included: true },
-        { name: "Priority support", included: true },
-      ],
-      services: [
-        "Workflow Automations",
-        "Full Integrations",
-        "Team Insights",
-        "Admin Controls",
-        "Knowledge Hub",
-        "Advanced Chat",
-        "Smart Notifications",
-        "AI Summaries",
-      ],
-      buttonText: "Upgrade to Growth",
-      gradientFrom: "from-primary-400",
-      gradientVia: "via-black",
-      gradientTo: "to-primary-400",
-    },
+  const discountPercent = Math.round(pricing.yearlyDiscount * 100);
+  const billingOptions: { value: Billing; label: string }[] = [
+    { value: "monthly", label: pricing.monthlyLabel },
+    { value: "yearly", label: pricing.yearlyLabel },
   ];
 
   return (
@@ -133,15 +49,96 @@ const PricingSection = () => {
       <div className="pricing-inner-wapper max-w-7xl mx-auto">
         {/* Pricing - Heading Block */}
         <SectionHeading
-          section_name="Pricing"
-          Main_heading="Smart Plans That Keep Your Team Aligned"
-          Heading_description="Upgrade to a unified workspace that removes the chaos of scattered tools. Whether you're a small startup or a fast-moving team, our pricing is built to give you clarity, scalability, and everything you need to stay focused and organized."
+          label={pricing.label}
+          heading={pricing.heading}
+          description={pricing.description}
         />
+
+        {/* Pricing - Billing toggle */}
+        <div className="mb-10 flex justify-center lg:mb-14">
+          <div
+            role="group"
+            aria-label="Billing period"
+            className="relative inline-flex rounded-full border-2 border-gray-200 bg-white/70 p-1 shadow-lg backdrop-blur"
+          >
+            <span
+              aria-hidden="true"
+              className={`absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-black transition-transform duration-300 ease-out ${
+                billing === "yearly" ? "translate-x-full" : ""
+              }`}
+            />
+            {billingOptions.map((option) => {
+              const active = billing === option.value;
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setBilling(option.value)}
+                  className={`relative z-10 flex w-36 cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2 font-heading text-sm font-bold transition-colors sm:w-44 sm:text-base ${
+                    active ? "text-white" : "text-gray-700 hover:text-black"
+                  }`}
+                >
+                  {option.label}
+                  {option.value === "yearly" && discountPercent > 0 && (
+                    <span className="rounded-full bg-secondary-400 px-2 py-0.5 text-[0.7rem] text-secondary-darkest">
+                      -{discountPercent}%
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Pricing - Subscription models */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {pricingPlansData.map((plan) => (
-            <Pricing_Card key={plan.id} {...plan} />
-          ))}
+          {pricing.plans.map((plan) => {
+            const yearlyMonthlyPrice = Math.round(
+              plan.monthlyPrice * (1 - pricing.yearlyDiscount),
+            );
+            const price =
+              billing === "yearly" ? yearlyMonthlyPrice : plan.monthlyPrice;
+            const billingNote =
+              plan.monthlyPrice === 0
+                ? pricing.freeText
+                : billing === "yearly"
+                  ? fill(pricing.billedYearlyText, {
+                      amount: formatMoney(yearlyMonthlyPrice * 12),
+                    })
+                  : pricing.billedMonthlyText;
+            const color = planColors[plan.color] ?? planColors.purple;
+            const features = featuresForPlan(plan.id);
+
+            return (
+              <PricingCard
+                key={plan.id}
+                planName={plan.name}
+                price={price}
+                currency={pricing.currency}
+                period={pricing.period}
+                billingNote={billingNote}
+                subtitle={plan.subtitle}
+                services={plan.tags}
+                buttonText={plan.buttonLabel}
+                gradientFrom={color.from}
+                gradientVia={color.via}
+                gradientTo={color.to}
+                highlight={plan.highlight}
+                highlightLabel={pricing.popularLabel}
+                features={features}
+                collapsedCount={pricing.collapsedFeatureCount}
+                showAllFeatures={showAllFeatures}
+                onToggleFeatures={() => setShowAllFeatures((open) => !open)}
+                showAllLabel={fill(pricing.showAllLabel, {
+                  count: features.length,
+                })}
+                showLessLabel={pricing.showLessLabel}
+                featuresId={`pricing-features-${plan.id}`}
+                buttonLink={withQueryParam(settings.signupUrl, "plan", plan.id)}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

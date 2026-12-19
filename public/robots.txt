@@ -1,0 +1,5 @@
+# Replace www.echelon.com with your own domain.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.echelon.com/sitemap.xml

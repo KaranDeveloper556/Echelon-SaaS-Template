@@ -1,14 +1,21 @@
 import gsap from "gsap";
 import { useEffect, useRef } from "react";
+import ActionElement, { type ActionProps } from "./ActionElement";
 
-interface CtaButtonProps {
+interface CtaButtonProps extends ActionProps {
   value: string;
-  btnNumber: number;
-  classes?: String;
+  /** Optional small superscript badge, e.g. a count of new items. */
+  badge?: string | number;
+  classes?: string;
 }
 
-const CtaButton = ({ value, btnNumber, classes }: CtaButtonProps) => {
-  const btnRef = useRef<HTMLButtonElement | null>(null);
+const CtaButton = ({
+  value,
+  badge,
+  classes = "",
+  ...action
+}: CtaButtonProps) => {
+  const btnRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const btn = btnRef.current;
@@ -45,20 +52,22 @@ const CtaButton = ({ value, btnNumber, classes }: CtaButtonProps) => {
   }, []);
 
   return (
-    <button
-      ref={btnRef}
-      className={`relative bg-gradient-to-tr from-secondary-700 via-black/90 to-secondary-700 px-4 sm:px-8 py-2 sm:py-3 rounded-[10px] overflow-hidden text-gray-200 shadow-lg transition-all text-center cursor-pointer ${classes}`}
-      type="button"
+    <ActionElement
+      {...action}
+      elementRef={(el) => {
+        btnRef.current = el;
+      }}
+      className={`relative inline-block bg-gradient-to-tr from-secondary-700 via-black/90 to-secondary-700 px-4 sm:px-8 py-2 sm:py-3 rounded-[10px] overflow-hidden text-gray-200 shadow-lg transition-all text-center cursor-pointer ${classes}`}
     >
-      <p className="font-heading font-bold text-sm sm:text-lg md:text-xl z-5 relative -translate-x-1">
+      <span className="block font-heading font-bold text-sm sm:text-lg md:text-xl z-5 relative">
         {value}
-        <span className=" font-medium text-[10px] absolute top-[-10%] left-[100%] z-10">
-          {btnNumber}
-        </span>
-      </p>
-
-      <div className="hidden md:block circ"></div>
-    </button>
+        {badge !== undefined && (
+          <span className="font-medium text-[10px] absolute top-[-10%] left-[100%] z-10">
+            {badge}
+          </span>
+        )}
+      </span>
+    </ActionElement>
   );
 };
 

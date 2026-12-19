@@ -33,7 +33,7 @@ const CustomNavLinkButton = ({
     });
 
     const els = lineColorRefs.current.filter(
-      (el): el is HTMLDivElement => el !== null
+      (el): el is HTMLDivElement => el !== null,
     );
 
     gsap.to(els, {
@@ -51,7 +51,7 @@ const CustomNavLinkButton = ({
     });
 
     const els = lineColorRefs.current.filter(
-      (el): el is HTMLDivElement => el !== null
+      (el): el is HTMLDivElement => el !== null,
     );
 
     gsap.to(els, {
@@ -69,39 +69,48 @@ const CustomNavLinkButton = ({
       onMouseLeave={handleMouseLeave}
       onClick={onLinkClick}
     >
-      <div className="relative capitalize">
-        <span
-          className={`block ${
-            variant === "light"
-              ? "text-gray-700 hover:text-secondary-darkest"
-              : "text-gray-400 hover:text-white"
-          }`}
-        >
-          {value}
-        </span>
+      {({ isActive }) => (
+        <div className="relative capitalize">
+          <span
+            className={`block ${
+              variant === "light"
+                ? isActive
+                  ? "text-primary-700"
+                  : "text-gray-700 hover:text-secondary-darkest"
+                : isActive
+                  ? "text-secondary-400"
+                  : "text-gray-400 hover:text-white"
+            }`}
+          >
+            {value}
+          </span>
 
-        <div className="absolute left-0 bottom-0 w-full h-[1.5px] overflow-hidden">
-          <div ref={linesTrackRef} className="flex w-[200%] h-full gap-2">
-            {/* Line 1 */}
-            <div
-              ref={(el) => {
-                lineColorRefs.current[0] = el;
-              }}
-              className="w-full h-full rounded-full"
-              style={{ backgroundColor: defaultColor }}
-            />
+          <div
+            className="absolute left-0 bottom-0 w-full h-[1.5px] overflow-hidden"
+            aria-hidden="true"
+          >
+            <div ref={linesTrackRef} className="flex w-[200%] h-full gap-2">
+              {/* Line 1 */}
+              <div
+                ref={(el) => {
+                  lineColorRefs.current[0] = el;
+                }}
+                className="w-full h-full rounded-full"
+                style={{ backgroundColor: defaultColor }}
+              />
 
-            {/* Line 2 */}
-            <div
-              ref={(el) => {
-                lineColorRefs.current[1] = el;
-              }}
-              className="w-full h-full rounded-full"
-              style={{ backgroundColor: defaultColor }}
-            />
+              {/* Line 2 */}
+              <div
+                ref={(el) => {
+                  lineColorRefs.current[1] = el;
+                }}
+                className="w-full h-full rounded-full"
+                style={{ backgroundColor: defaultColor }}
+              />
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </NavLink>
   );
 };

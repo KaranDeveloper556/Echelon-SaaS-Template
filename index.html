@@ -3,12 +3,44 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Echelon - Centralize Your Team’s Communication & Projects</title>
+
+  <!--
+    Default tags shown before the app loads and to link previews.
+    Each page updates the title and description from src/content/siteContent.ts.
+    Replace https://www.echelon.com with your own domain.
+  -->
+  <title>Echelon - Centralize Your Team's Chat &amp; Projects</title>
+  <meta name="description"
+    content="Echelon combines lightweight team chat, simple project boards and task management in one workspace, so small teams stay aligned and ship faster." />
+  <meta name="theme-color" content="#7A2EFF" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+  <link rel="canonical" href="https://www.echelon.com" />
+
+  <!-- Social sharing (Facebook, LinkedIn, X, WhatsApp, Slack) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Echelon" />
+  <meta property="og:title" content="Echelon - Centralize Your Team's Chat &amp; Projects" />
+  <meta property="og:description"
+    content="Lightweight team chat, simple project boards and task management in one workspace." />
+  <meta property="og:url" content="https://www.echelon.com" />
+  <meta property="og:image" content="https://www.echelon.com/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Echelon - Centralize Your Team's Chat &amp; Projects" />
+  <meta name="twitter:description"
+    content="Lightweight team chat, simple project boards and task management in one workspace." />
+  <meta name="twitter:image" content="https://www.echelon.com/og-image.jpg" />
 </head>
 
 <body>
+  <noscript>
+    <p style="font-family: sans-serif; padding: 2rem; text-align: center;">
+      Echelon needs JavaScript enabled to display this page.
+    </p>
+  </noscript>
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

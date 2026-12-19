@@ -1,8 +1,12 @@
 {
-  "name": "echelon",
+  "name": "echelon-saas-template",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Echelon \u2014 animated SaaS landing page template (React, TypeScript, Vite, Tailwind CSS, GSAP).",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

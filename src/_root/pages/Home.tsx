@@ -6,24 +6,23 @@ import {
   PricingSection,
   Testimonial,
   LogosMarque,
-  FAQs
+  FAQs,
 } from "../../components";
+import usePageMeta from "../../utils/usePageMeta";
 
 const Home = () => {
+  usePageMeta("home");
+
   return (
     <>
-      <header>
-        <HeroSection />
-      </header>
-      <main>
-        <LogosMarque />
-        <FeaturesSection />
-        <HowItWorks />
-        <PricingSection />
-        <Testimonial />
-        <FAQs />
-        <CTA />
-      </main>
+      <HeroSection />
+      <LogosMarque />
+      <FeaturesSection />
+      <HowItWorks />
+      <PricingSection />
+      <Testimonial />
+      <FAQs />
+      <CTA />
     </>
   );
 };

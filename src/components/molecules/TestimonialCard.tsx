@@ -1,5 +1,6 @@
+import { siteContent } from "../../content/siteContent";
+
 interface TestimonialProps {
-  key?: string;
   id: number;
   quote: string;
   name: string;
@@ -10,7 +11,6 @@ interface TestimonialProps {
 }
 
 const TestimonialCard = ({
-  key,
   id,
   quote,
   name,
@@ -20,27 +20,33 @@ const TestimonialCard = ({
   image,
 }: TestimonialProps) => {
   return (
-    <div
+    <figure
       className="testimonial-card relative w-full px-1"
-      key={key}
       id={`testimonial-card-${id}`}
     >
-      <div className="bg-primary-200 rounded-3xl shadow-md px-4 py-8 md:px-6 md:py-12 min-w-md max-w-md w-full">
-        {/* Profile and Logo */}
+      <div className="bg-primary-200 rounded-3xl shadow-md px-4 py-8 md:px-6 md:py-12 min-w-[19rem] max-w-[19rem] sm:min-w-md sm:max-w-md w-full">
+        {/* Profile and Company */}
         <div className="flex items-center justify-between mb-8 md:mb-12 gap-4">
-          <div className="w-14 h-14 md:w-20 md:h-20 rounded-full overflow-hidden flex-shrink-0">
-            <img
-              src={image}
-              alt="profile"
-              className="w-full h-full object-cover"
-            />
+          <div className="w-14 h-14 md:w-20 md:h-20 rounded-full overflow-hidden flex-shrink-0 bg-primary-300">
+            {image && (
+              <img
+                src={image}
+                alt={name}
+                loading="lazy"
+                decoding="async"
+                width={80}
+                height={80}
+                className="w-full h-full object-cover"
+              />
+            )}
           </div>
 
           <div className="border border-primary-400 rounded-full px-4 py-2 md:px-6 md:py-3 flex justify-center items-center gap-2">
             <img
-              className="w-5 h-5 md:w-6 md:h-6 text-gray-700"
-              src="/favicon.png"
-              alt="favicon"
+              className="w-5 h-5 md:w-6 md:h-6 object-contain"
+              src={siteContent.brand.logo}
+              alt=""
+              loading="lazy"
             />
             <span className="text-gray-700 font-semibold text-xs md:text-base whitespace-nowrap">
               {company}
@@ -49,7 +55,7 @@ const TestimonialCard = ({
         </div>
 
         {/* Quote Icon */}
-        <div className="mb-2">
+        <div className="mb-2" aria-hidden="true">
           <svg
             className="w-10 h-10 md:w-12 md:h-12 text-blue-200"
             fill="currentColor"
@@ -61,21 +67,23 @@ const TestimonialCard = ({
 
         {/* Testimonial Text */}
         <blockquote className="mb-8 md:mb-12 font-heading font-semibold">
-          <p className="text-xl sm:text-2xl md:text-3xl text-gray-900 leading-tighter">
+          <p className="text-xl sm:text-2xl md:text-3xl text-gray-900 leading-tight whitespace-normal">
             {quote}
           </p>
         </blockquote>
 
         {/* Author Info */}
-        <div className="border-l-4 border-gray-200 pl-4 md:pl-6">
-          <h3 className="text-lg md:text-xl font-semibold text-gray-900 mb-1">
+        <figcaption className="border-l-4 border-gray-300 pl-4 md:pl-6">
+          <p className="text-lg md:text-xl font-semibold text-gray-900 mb-1">
             {name}
-          </h3>
-          <p className="text-gray-500 text-xs md:text-sm">{position}</p>
-          <p className="text-gray-500 text-xs md:text-sm">{location}</p>
-        </div>
+          </p>
+          <p className="text-gray-600 text-xs md:text-sm">
+            {position}, {company}
+          </p>
+          <p className="text-gray-600 text-xs md:text-sm">{location}</p>
+        </figcaption>
       </div>
-    </div>
+    </figure>
   );
 };
 
