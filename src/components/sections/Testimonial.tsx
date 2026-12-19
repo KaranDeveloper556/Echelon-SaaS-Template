@@ -13,7 +13,6 @@ const Testimonial = () => {
           heading={testimonials.heading}
           description={testimonials.description}
         />
-        {/* Marquee window. Hover pauses the scroll so quotes can be read. */}
         <div className="relative overflow-hidden py-12">
           <ul className="flex gap-5 animate-marquee hover:[animation-play-state:paused] min-w-full w-max">
             {testimonials.items.map((item, index) => (
@@ -21,7 +20,6 @@ const Testimonial = () => {
                 <TestimonialCard id={index + 1} {...item} />
               </li>
             ))}
-            {/* Second copy makes the loop seamless; hidden from screen readers. */}
             {testimonials.items.map((item, index) => (
               <li key={`set2-${item.name}`} aria-hidden="true">
                 <TestimonialCard

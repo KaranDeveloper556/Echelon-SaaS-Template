@@ -3,12 +3,9 @@ import { Link } from "react-router-dom";
 import { isExternalUrl } from "../../utils/content";
 
 export interface ActionProps {
-  /** Internal path ("/pricing") or full URL. When set, renders a link. */
   to?: string;
-  /** Runs on click. Without `to`, renders a <button>. */
   onClick?: () => void;
   type?: "button" | "submit";
-  /** Only applies when rendered as a <button>. */
   disabled?: boolean;
 }
 
@@ -18,8 +15,6 @@ interface ActionElementProps extends ActionProps {
   children: ReactNode;
 }
 
-// Renders a router <Link>, an <a> or a <button> with the same look,
-// so styled buttons can navigate, open URLs or run actions.
 const ActionElement = ({
   to,
   onClick,

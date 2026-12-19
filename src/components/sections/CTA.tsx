@@ -3,7 +3,6 @@ import { siteContent } from "../../content/siteContent";
 
 const { brand, cta, settings } = siteContent;
 
-// Positions of the four floating decoration images.
 const decorations = [
   "-top-20 -left-20 rotate-[-30deg]",
   "top-6 -right-20 rotate-[30deg]",
@@ -15,7 +14,6 @@ const CTA = () => {
   return (
     <section className="relative w-full px-3 sm:px-6 md:px-10 py-8">
       <div className="relative mx-auto max-w-[90rem] rounded-3xl bg-radial from-primary-200 to-primary-dark overflow-hidden text-center py-10 sm:py-12 md:py-16">
-        {/* CTA - Decoration images */}
         <div
           className="absolute inset-0 z-0 pointer-events-none"
           aria-hidden="true"
@@ -32,7 +30,6 @@ const CTA = () => {
           ))}
         </div>
 
-        {/* CTA - Content */}
         <div className="relative z-10 flex flex-col items-center gap-4 px-4">
           <div className="inline-flex items-center gap-4 bg-white rounded-xl px-4 py-2">
             <img

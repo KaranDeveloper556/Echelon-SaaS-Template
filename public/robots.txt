@@ -1,4 +1,3 @@
-# Replace www.echelon.com with your own domain.
 User-agent: *
 Allow: /
 

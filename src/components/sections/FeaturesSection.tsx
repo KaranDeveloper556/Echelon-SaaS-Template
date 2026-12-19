@@ -1,7 +1,6 @@
 import { BentoGridPattern1 } from "../../components";
 import { siteContent } from "../../content/siteContent";
 
-// Grid placement for the 6 cards, in order (3 small, 1 wide, 2 medium).
 const cardLayout = [
   "lg:col-span-2 lg:row-span-2",
   "lg:col-span-2 lg:row-span-2",

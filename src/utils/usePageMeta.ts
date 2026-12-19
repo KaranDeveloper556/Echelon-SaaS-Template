@@ -31,10 +31,6 @@ const setCanonical = (href: string) => {
   link.href = href;
 };
 
-/**
- * Sets the browser tab title, meta description, canonical link and
- * social-sharing tags for a page, using the `seo` section of siteContent.
- */
 const usePageMeta = (page: PageKey) => {
   const { pathname } = useLocation();
 

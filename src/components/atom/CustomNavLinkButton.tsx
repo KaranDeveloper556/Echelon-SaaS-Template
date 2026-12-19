@@ -90,7 +90,6 @@ const CustomNavLinkButton = ({
             aria-hidden="true"
           >
             <div ref={linesTrackRef} className="flex w-[200%] h-full gap-2">
-              {/* Line 1 */}
               <div
                 ref={(el) => {
                   lineColorRefs.current[0] = el;
@@ -99,7 +98,6 @@ const CustomNavLinkButton = ({
                 style={{ backgroundColor: defaultColor }}
               />
 
-              {/* Line 2 */}
               <div
                 ref={(el) => {
                   lineColorRefs.current[1] = el;

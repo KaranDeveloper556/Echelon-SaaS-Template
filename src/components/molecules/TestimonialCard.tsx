@@ -25,7 +25,6 @@ const TestimonialCard = ({
       id={`testimonial-card-${id}`}
     >
       <div className="bg-primary-200 rounded-3xl shadow-md px-4 py-8 md:px-6 md:py-12 min-w-[19rem] max-w-[19rem] sm:min-w-md sm:max-w-md w-full">
-        {/* Profile and Company */}
         <div className="flex items-center justify-between mb-8 md:mb-12 gap-4">
           <div className="w-14 h-14 md:w-20 md:h-20 rounded-full overflow-hidden flex-shrink-0 bg-primary-300">
             {image && (
@@ -54,7 +53,6 @@ const TestimonialCard = ({
           </div>
         </div>
 
-        {/* Quote Icon */}
         <div className="mb-2" aria-hidden="true">
           <svg
             className="w-10 h-10 md:w-12 md:h-12 text-blue-200"
@@ -65,14 +63,12 @@ const TestimonialCard = ({
           </svg>
         </div>
 
-        {/* Testimonial Text */}
         <blockquote className="mb-8 md:mb-12 font-heading font-semibold">
           <p className="text-xl sm:text-2xl md:text-3xl text-gray-900 leading-tight whitespace-normal">
             {quote}
           </p>
         </blockquote>
 
-        {/* Author Info */}
         <figcaption className="border-l-4 border-gray-300 pl-4 md:pl-6">
           <p className="text-lg md:text-xl font-semibold text-gray-900 mb-1">
             {name}

@@ -21,7 +21,6 @@ const LargeFeatureCard = ({
         reverse ? "lg:flex-row-reverse" : ""
       } items-center gap-10`}
     >
-      {/* Text */}
       <div className="flex-1 max-w-2xl">
         <h2 className="font-heading text-3xl font-extrabold text-gray-900">
           {title}
@@ -41,7 +40,6 @@ const LargeFeatureCard = ({
         </ul>
       </div>
 
-      {/* Image */}
       <div className="flex-1 w-full max-w-[30rem]">
         <div className="overflow-hidden rounded-md">
           <img

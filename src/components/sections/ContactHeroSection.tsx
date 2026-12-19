@@ -48,7 +48,6 @@ const ContactHeroSection = () => {
       />
 
       <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1fr_1.6fr]">
-        {/* Contact details */}
         <div className="flex flex-col gap-4">
           {contactMethods.map((method) => {
             const Icon = method.icon;
@@ -94,7 +93,6 @@ const ContactHeroSection = () => {
           </div>
         </div>
 
-        {/* Contact form */}
         <div className="rounded-3xl border-2 border-gray-200 bg-white/70 p-6 shadow-xl backdrop-blur sm:p-8">
           <h2 className="mb-6 font-heading text-2xl font-extrabold text-gray-900 sm:text-3xl">
             {contactPage.form.heading}

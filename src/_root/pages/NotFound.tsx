@@ -10,7 +10,6 @@ const NotFound = () => {
   const { pathname } = useLocation();
   usePageMeta("notFound");
 
-  // Split the sentence around {path} so the address can be styled.
   const [before, after = ""] = notFound.text.split("{path}");
 
   return (

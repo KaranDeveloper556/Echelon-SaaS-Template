@@ -49,9 +49,7 @@ const Footer = () => {
   return (
     <footer className="footer p-1 overflow-hidden">
       <div className="footer-inner-wapper relative mx-auto p-2 max-w-[96rem] bg-black text-white rounded-[.8rem]">
-        {/* Footer - Newsletter Block */}
         <div className="footer-search-links-box px-4 sm:px-6 py-6 sm:py-8 flex flex-col lg:flex-row justify-between gap-8 lg:gap-[2rem] overflow-hidden">
-          {/* Newsletter */}
           <div className="search-text-box w-full lg:flex-2">
             <h2 className="sub-heading text-[1.8rem] sm:text-[2.5rem] text-secondary-400 font-heading font-bold leading-tight">
               {newsletter.heading}
@@ -94,7 +92,6 @@ const Footer = () => {
             </p>
           </div>
 
-          {/* Navigation Links */}
           <nav
             aria-label="Footer"
             className="links w-full lg:w-auto lg:flex-1 text-[1.2rem] font-semibold flex flex-row flex-wrap items-start lg:justify-end gap-x-10 gap-y-6 sm:gap-x-12 xl:gap-x-16"
@@ -120,7 +117,6 @@ const Footer = () => {
           </nav>
         </div>
 
-        {/* Footer Company Name */}
         <div className="footer-company-name relative" aria-hidden="true">
           <p className="relative pt-[3rem] sm:pt-[5rem] pb-[2rem] uppercase font-heading 2xl:text-[21.6rem] text-[22.15vw] leading-[.7] text-bg-color font-extrabold select-none z-10">
             {brand.name}
@@ -128,7 +124,6 @@ const Footer = () => {
           <div className="Shiny-effect-dark" />
         </div>
 
-        {/* Footer Copyright */}
         <div className="footer-copyright relative z-10 my-[.3rem] mx-[.8rem] flex flex-col sm:flex-row justify-between items-center gap-2 sm:gap-4 text-xs tracking-tight text-gray-400 pb-2">
           <div className="rights-policy flex flex-wrap justify-center sm:justify-start items-center gap-1.5 sm:gap-2 text-center sm:text-left">
             <p>{fill(footer.copyright, { year: new Date().getFullYear() })}</p>

@@ -3,7 +3,6 @@ import { Route, Routes } from "react-router-dom";
 import { Home } from "./../_root";
 import PublicPagesLayout from "./layouts/PublicPagesLayout";
 
-// The home page loads right away; other pages load when they are first opened.
 const About = lazy(() => import("../_root/pages/About"));
 const Features = lazy(() => import("../_root/pages/Features"));
 const Pricing = lazy(() => import("../_root/pages/PricingPage"));

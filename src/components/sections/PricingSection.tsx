@@ -8,7 +8,6 @@ type Billing = "monthly" | "yearly";
 
 const { pricing, settings } = siteContent;
 
-// Card colors you can pick per plan in siteContent.pricing.plans[].color.
 const planColors: Record<string, { from: string; via: string; to: string }> = {
   purple: { from: "from-primary-400", via: "via-black", to: "to-primary-400" },
   lime: {
@@ -20,7 +19,6 @@ const planColors: Record<string, { from: string; via: string; to: string }> = {
 
 type FeatureRow = (typeof pricing.features)[number];
 
-// Turns the shared feature rows into the list for one plan.
 const featuresForPlan = (planId: string): FeatureItem[] =>
   pricing.features.map((row: FeatureRow) => {
     if ("text" in row && row.text) {
@@ -47,14 +45,12 @@ const PricingSection = () => {
   return (
     <section className="pricing-section p-4 md:p-8">
       <div className="pricing-inner-wapper max-w-7xl mx-auto">
-        {/* Pricing - Heading Block */}
         <SectionHeading
           label={pricing.label}
           heading={pricing.heading}
           description={pricing.description}
         />
 
-        {/* Pricing - Billing toggle */}
         <div className="mb-10 flex justify-center lg:mb-14">
           <div
             role="group"
@@ -91,7 +87,6 @@ const PricingSection = () => {
           </div>
         </div>
 
-        {/* Pricing - Subscription models */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {pricing.plans.map((plan) => {
             const yearlyMonthlyPrice = Math.round(

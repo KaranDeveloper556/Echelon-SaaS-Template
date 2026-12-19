@@ -13,7 +13,6 @@ const Navbar = () => {
   const [lastScrollY, setLastScrollY] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  /* ------------------ SCROLL HANDLER ------------------ */
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
@@ -31,7 +30,6 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [lastScrollY, isMenuOpen]);
 
-  /* --------- RESYNC SCROLL STATE WHEN MENU CLOSES -------- */
   useEffect(() => {
     if (!isMenuOpen) {
       const currentScrollY = window.scrollY;
@@ -39,7 +37,6 @@ const Navbar = () => {
     }
   }, [isMenuOpen]);
 
-  /* ------------ LOCK BODY SCROLL + CLOSE ON ESCAPE ------------ */
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
     if (!isMenuOpen) return;
@@ -73,7 +70,6 @@ const Navbar = () => {
         `}
       >
         <div className="flex relative items-center justify-between py-3 sm:py-4">
-          {/* Logo */}
           <Link
             to="/"
             className="flex items-center gap-2 z-[999]"
@@ -91,7 +87,6 @@ const Navbar = () => {
             </span>
           </Link>
 
-          {/* Desktop Menu */}
           <div className="hidden lg:flex items-center">
             <ul className="flex gap-5 text-lg font-semibold">
               {navbar.links.map((link) => (
@@ -102,7 +97,6 @@ const Navbar = () => {
             </ul>
           </div>
 
-          {/* Mobile Toggle */}
           <div className="flex justify-center items-center gap-2 md:gap-5">
             <button
               type="button"
@@ -129,7 +123,6 @@ const Navbar = () => {
           </div>
         </div>
 
-        {/* Mobile Menu */}
         {isMenuOpen && (
           <div
             id="mobile-menu"

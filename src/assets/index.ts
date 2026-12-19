@@ -1,7 +1,5 @@
-// Logo
 export { default as Logo } from "./logo.webp";
 
-// Logos For Marque
 import MLogo1 from "./logos-marque/logo(1).webp";
 import MLogo2 from "./logos-marque/logo(2).webp";
 import MLogo3 from "./logos-marque/logo(3).webp";
@@ -19,7 +17,6 @@ export const MarqueLogos = [
   MLogo6,
   MLogo7,
 ];
-// Trusted Users
 import TrustedUser1 from "./trusted_users/trusted_user_1.webp";
 import TrustedUser2 from "./trusted_users/trusted_user_2.webp";
 import TrustedUser3 from "./trusted_users/trusted_user_3.webp";
@@ -34,16 +31,12 @@ export const TrustedUsers = [
   TrustedUser5,
 ];
 
-// Hero Images
 export { default as DesktopDashboardImg } from "./hero_imgs/dashboard.webp";
 export { default as DesktopWorkSpace } from "./hero_imgs/workspace_hero_img.webp";
 export { default as DesktopPersonalSpace } from "./hero_imgs/personal_chat_space.webp";
 export { default as MobileDashboardImg } from "./hero_imgs/mobile-dashboard.webp";
 
-// Closing banner decoration
 export { default as CTADecorationImg } from "./cta-elements/cta-img-2.webp";
-
-// Features Image
 
 import contextual_communication from "./features_img/contextual_communication_img.webp";
 import instant_onboarding from "./features_img/instant_onboarding.webp";
@@ -61,9 +54,6 @@ export const FeaturesBentoCardImages = [
   knowledge_capture,
 ];
 
-// Team Members
-// Add more photos here, then reference them by index in components/sections/Team.tsx.
-// Members without a photo show an initials placeholder.
 import TeamMember1 from "./TeamMembers/1.webp";
 import TeamMember2 from "./TeamMembers/2.webp";
 

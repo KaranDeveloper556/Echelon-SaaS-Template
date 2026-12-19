@@ -44,7 +44,6 @@ const FAQTab = ({ id, question, answer, isOpen, onToggle }: FAQTabProps) => {
         </button>
       </h3>
 
-      {/* Answer */}
       <div
         id={answerId}
         role="region"

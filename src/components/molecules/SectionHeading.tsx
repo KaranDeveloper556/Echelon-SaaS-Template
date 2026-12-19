@@ -2,7 +2,6 @@ interface SectionHeadingProps {
   label?: string;
   heading: string;
   description?: string;
-  /** Use "h1" only for the first heading of a page. */
   level?: "h1" | "h2";
 }
 

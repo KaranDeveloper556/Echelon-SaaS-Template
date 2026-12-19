@@ -4,7 +4,6 @@ import ActionElement, { type ActionProps } from "./ActionElement";
 
 interface CtaButtonProps extends ActionProps {
   value: string;
-  /** Optional small superscript badge, e.g. a count of new items. */
   badge?: string | number;
   classes?: string;
 }
@@ -44,7 +43,6 @@ const CtaButton = ({
     btn.addEventListener("mouseenter", handleEnter);
     btn.addEventListener("mouseleave", handleLeave);
 
-    // cleanup
     return () => {
       btn.removeEventListener("mouseenter", handleEnter);
       btn.removeEventListener("mouseleave", handleLeave);

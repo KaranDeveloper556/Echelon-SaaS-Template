@@ -5,7 +5,6 @@ import App from "./app/App";
 import { BrowserRouter } from "react-router-dom";
 import ReactLenis from "lenis/react";
 
-// Smooth scrolling is turned off for people who ask their system for reduced motion.
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;

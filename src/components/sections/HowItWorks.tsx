@@ -17,7 +17,6 @@ import { siteContent } from "../../content/siteContent";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// Icon names you can use for steps in siteContent.howItWorks.
 const stepIcons: Record<string, IconType> = {
   workspace: FiLayout,
   invite: FiUserPlus,
@@ -92,7 +91,6 @@ const HowItWorks = () => {
       />
 
       <div ref={containerRef} className="relative mx-auto max-w-[90rem]">
-        {/* Progress track - desktop (horizontal) */}
         <div
           aria-hidden="true"
           className="absolute top-8 left-[12.5%] right-[12.5%] hidden h-[2px] bg-primary-200 lg:block"
@@ -100,7 +98,6 @@ const HowItWorks = () => {
           <div className="hiw-progress-x h-full w-full origin-left bg-primary-600" />
         </div>
 
-        {/* Progress track - mobile & tablet (vertical) */}
         <div
           aria-hidden="true"
           className="absolute top-8 bottom-8 left-8 w-[2px] -translate-x-1/2 bg-primary-200 lg:hidden"

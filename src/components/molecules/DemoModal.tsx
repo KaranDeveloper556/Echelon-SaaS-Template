@@ -16,7 +16,6 @@ interface DemoModalProps {
   onClose: () => void;
 }
 
-// Shown when settings.demoVideoUrl is empty.
 const tourSlides = demo.slides;
 
 const isVideoFile = (url: string) => /\.(mp4|webm|ogg)(\?|#|$)/i.test(url);
@@ -39,7 +38,6 @@ const DemoModal = ({ open, onClose }: DemoModalProps) => {
     }
   }, [open, lenis]);
 
-  // Fires for Escape, the close button and backdrop clicks.
   const handleClose = () => {
     lenis?.start();
     setSlide(0);

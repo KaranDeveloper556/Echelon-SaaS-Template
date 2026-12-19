@@ -20,7 +20,6 @@ type FormValues = Record<FieldName, string>;
 type FormErrors = Partial<Record<FieldName, string>>;
 type Status = "idle" | "submitting" | "success" | "error";
 
-// Built from the pricing plans so the dropdown always matches the Pricing section.
 const planOptions = [
   { value: "", label: t.planNotSure, name: "" },
   ...pricing.plans.map((plan) => ({
@@ -81,7 +80,6 @@ const ContactForm = () => {
   const [sentName, setSentName] = useState("");
   const successRef = useRef<HTMLDivElement | null>(null);
 
-  // Bring the confirmation into view and announce it.
   useEffect(() => {
     if (status !== "success") return;
     const panel = successRef.current;
@@ -133,7 +131,6 @@ const ContactForm = () => {
         });
         if (!response.ok) throw new Error(`Request failed: ${response.status}`);
       } else {
-        // No endpoint configured: pretend to send so the flow can be demoed.
         await new Promise((resolve) => setTimeout(resolve, 700));
       }
       setSentName(values.name.trim().split(" ")[0]);

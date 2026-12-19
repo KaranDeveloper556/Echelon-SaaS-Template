@@ -11,7 +11,6 @@ interface PricingCardProps {
   price: number;
   currency?: string;
   period?: string;
-  /** Small line under the price, e.g. "Billed $144 yearly". */
   billingNote?: string;
   subtitle: string;
   features?: FeatureItem[];
@@ -20,15 +19,11 @@ interface PricingCardProps {
   gradientFrom?: string;
   gradientVia?: string;
   gradientTo?: string;
-  /** Where the plan button goes: an internal path or a full URL. */
   buttonLink?: string;
-  /** Marks the plan as recommended (badge + ring). */
   highlight?: boolean;
   highlightLabel?: string;
-  /** Shared across cards so every plan expands together. */
   showAllFeatures?: boolean;
   onToggleFeatures?: () => void;
-  /** How many feature rows show while collapsed. */
   collapsedCount?: number;
   featuresId?: string;
   showAllLabel?: string;

@@ -54,10 +54,8 @@ const HeroSection = () => {
 
   return (
     <section className="relative w-full overflow-hidden">
-      {/* ================= HERO TEXT AREA WITH LINES ================= */}
       <div className="relative w-full flex justify-center">
         <div className="hero-lines-wrapper relative w-full max-w-[100rem]">
-          {/* Animated Lines */}
           <div
             className="hero-animated-lines pointer-events-none absolute inset-0"
             aria-hidden="true"
@@ -82,7 +80,6 @@ const HeroSection = () => {
             </svg>
           </div>
 
-          {/* ================= HERO TEXT CONTENT ================= */}
           <div className="relative hero-text z-[2] py-[1rem] flex justify-center items-center flex-col">
             <Link
               to={hero.announcement.url}
@@ -92,7 +89,6 @@ const HeroSection = () => {
               <FaArrowRight className="-rotate-45" aria-hidden="true" />
             </Link>
 
-            {/* Trusted Users */}
             <div className="trusted-user-box px-3 sm:px-4 py-2 flex items-center gap-2 rounded-full bg-primary-300/20">
               <div className="flex items-center" aria-hidden="true">
                 {hero.trustedBy.avatars.map((avatar, index) => (
@@ -113,7 +109,6 @@ const HeroSection = () => {
               </p>
             </div>
 
-            {/* Headings */}
             <div className="hero-headings relative flex justify-center items-center flex-col">
               <h1 className="hero-main-heading relative text-[11vw] sm:text-[8vw] xl:text-[6.5rem] tracking-tight leading-none font-heading font-extrabold text-center z-[2]">
                 {hero.headingLines.map((line) => (
@@ -144,7 +139,6 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* ================= DASHBOARD (NO LINES) ================= */}
       <div className="relative w-full px-3 sm:px-6 md:px-10 mt-6 perspective-[1200px]">
         <img
           ref={mobileImgRef}

@@ -8,7 +8,6 @@ const AboutHeroSection = () => {
     <section className="relative w-full p-4 overflow-hidden">
       <PageHero heading={about.heading} accent={about.headingAccent} />
 
-      {/* Intro & Stats */}
       <div className="aboutPara relative w-full pt-12 md:pt-20 px-2 sm:px-8 md:px-16 mx-auto max-w-[90rem]">
         <p className="text-2xl md:text-5xl leading-snug md:leading-[1.25] text-gray-900">
           <span className="font-heading font-extrabold text-primary-700 md:pl-[20%]">

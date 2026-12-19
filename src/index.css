@@ -1,262 +1,257 @@
 @import "tailwindcss";
 
 @font-face {
-    font-family: 'Satoshi';
-    src: url('./assets/fonts/Satoshi/Fonts/WEB/fonts/Satoshi-Variable.woff2') format('woff2-variations');
-    font-weight: 300 900;
-    font-style: normal;
-    font-display: swap;
+  font-family: "Satoshi";
+  src: url("./assets/fonts/Satoshi/Fonts/WEB/fonts/Satoshi-Variable.woff2")
+    format("woff2-variations");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'Cabinet Grotesk';
-    src: url('./assets/fonts/Cabinet_Grotesk/Fonts/WEB/fonts/CabinetGrotesk-Variable.woff2') format('woff2-variations');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
+  font-family: "Cabinet Grotesk";
+  src: url("./assets/fonts/Cabinet_Grotesk/Fonts/WEB/fonts/CabinetGrotesk-Variable.woff2")
+    format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
 
 @theme {
-    --color-primary-100: #f6f2ff;
-    --color-primary-200: #D3B9FF;
-    --color-primary-300: #B68BFF;
-    --color-primary-400: #975DFF;
-    --color-primary-500: #7A2EFF;
-    --color-primary-600: #5D00FF;
-    --color-primary-700: #5D00FF;
-    --color-primary-800: #4C00D2;
-    --color-primary-dark: #4901CB;
-    --color-primary-darkest: #080017;
+  --color-primary-100: #f6f2ff;
+  --color-primary-200: #d3b9ff;
+  --color-primary-300: #b68bff;
+  --color-primary-400: #975dff;
+  --color-primary-500: #7a2eff;
+  --color-primary-600: #5d00ff;
+  --color-primary-700: #5d00ff;
+  --color-primary-800: #4c00d2;
+  --color-primary-dark: #4901cb;
+  --color-primary-darkest: #080017;
 
-    --color-secondary-100: #FAFFE8;
-    --color-secondary-200: #F0FFBA;
-    --color-secondary-300: #E6FF8A;
-    --color-secondary-400: #DBFF5D;
-    --color-secondary-500: #171717;
-    --color-secondary-600: #C7FF00;
-    --color-secondary-700: #A3D100;
-    --color-secondary-800: #7FA200;
-    --color-secondary-dark: #364500;
-    --color-secondary-darkest: #121700;
+  --color-secondary-100: #faffe8;
+  --color-secondary-200: #f0ffba;
+  --color-secondary-300: #e6ff8a;
+  --color-secondary-400: #dbff5d;
+  --color-secondary-500: #171717;
+  --color-secondary-600: #c7ff00;
+  --color-secondary-700: #a3d100;
+  --color-secondary-800: #7fa200;
+  --color-secondary-dark: #364500;
+  --color-secondary-darkest: #121700;
 
-    --font-text: 'Satoshi', sans-serif;
-    --font-heading: 'Cabinet Grotesk', sans-serif;
-    --breakpoint-xs: 320px;
-
+  --font-text: "Satoshi", sans-serif;
+  --font-heading: "Cabinet Grotesk", sans-serif;
+  --breakpoint-xs: 320px;
 }
 
 html {
-    -webkit-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-    box-sizing: border-box;
-    font-family: 'Satoshi', sans-serif;
-    font-weight: 500;
-    background: var(--color-primary-100);
+  box-sizing: border-box;
+  font-family: "Satoshi", sans-serif;
+  font-weight: 500;
+  background: var(--color-primary-100);
 }
 
 .hero-animated-lines {
-    --line-color-x: rgba(8, 0, 23, 0.06);
-    --line-color-y: rgba(8, 0, 23, 0.045);
-    --gap-x: 64px;
-    --gap-y: 88px;
-    --speed: 45s;
+  --line-color-x: rgba(8, 0, 23, 0.06);
+  --line-color-y: rgba(8, 0, 23, 0.045);
+  --gap-x: 64px;
+  --gap-y: 88px;
+  --speed: 45s;
 
-    z-index: 0;
+  z-index: 0;
 
-    background-image:
-        repeating-linear-gradient(90deg,
-            var(--line-color-x) 0px,
-            var(--line-color-x) 1px,
-            transparent 1px,
-            transparent var(--gap-x)),
-        repeating-linear-gradient(0deg,
-            var(--line-color-y) 0px,
-            var(--line-color-y) 1px,
-            transparent 1px,
-            transparent var(--gap-y));
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--line-color-x) 0px,
+      var(--line-color-x) 1px,
+      transparent 1px,
+      transparent var(--gap-x)
+    ),
+    repeating-linear-gradient(
+      0deg,
+      var(--line-color-y) 0px,
+      var(--line-color-y) 1px,
+      transparent 1px,
+      transparent var(--gap-y)
+    );
 
-    background-size: 200% 200%;
-    animation: heroLinesMove var(--speed) linear infinite;
+  background-size: 200% 200%;
+  animation: heroLinesMove var(--speed) linear infinite;
 }
 
 @media (max-width: 640px) {
-    .hero-animated-lines {
-        --gap-x: 88px;
-        --gap-y: 120px;
-        --speed: 65s;
-    }
+  .hero-animated-lines {
+    --gap-x: 88px;
+    --gap-y: 120px;
+    --speed: 65s;
+  }
 }
 
 @media (min-width: 641px) and (max-width: 1024px) {
-    .hero-animated-lines {
-        --gap-x: 72px;
-        --gap-y: 96px;
-        --speed: 55s;
-    }
+  .hero-animated-lines {
+    --gap-x: 72px;
+    --gap-y: 96px;
+    --speed: 55s;
+  }
 }
 
 @media (min-width: 1280px) {
-    .hero-animated-lines {
-        --gap-x: 56px;
-        --gap-y: 80px;
-        --speed: 40s;
-    }
+  .hero-animated-lines {
+    --gap-x: 56px;
+    --gap-y: 80px;
+    --speed: 40s;
+  }
 }
-
-
 
 .text-bg-color {
-    background-image: url('./assets/text-bg-img.webp');
-    background-position: center;
-    background-clip: text;
-    background-repeat: no-repeat;
-    object-fit: cover;
-    -webkit-background-clip: text;
-    color: transparent;
-    transform-origin: 0%;
+  background-image: url("./assets/text-bg-img.webp");
+  background-position: center;
+  background-clip: text;
+  background-repeat: no-repeat;
+  object-fit: cover;
+  -webkit-background-clip: text;
+  color: transparent;
+  transform-origin: 0%;
 }
 
-/* Gradient fill for big headings (local, no external image). */
 .text-bg-color-hero {
-    background-image: linear-gradient(105deg,
-            #3a7bfd 0%,
-            #142a7a 22%,
-            #080017 45%,
-            #1d2f8f 70%,
-            #4f8dff 100%);
-    background-position: center;
-    background-clip: text;
-    background-repeat: no-repeat;
-    background-size: cover;
-    object-fit: cover;
-    -webkit-background-clip: text;
-    color: transparent;
-    transform-origin: 0%;
+  background-image: linear-gradient(
+    105deg,
+    #3a7bfd 0%,
+    #142a7a 22%,
+    #080017 45%,
+    #1d2f8f 70%,
+    #4f8dff 100%
+  );
+  background-position: center;
+  background-clip: text;
+  background-repeat: no-repeat;
+  background-size: cover;
+  object-fit: cover;
+  -webkit-background-clip: text;
+  color: transparent;
+  transform-origin: 0%;
 }
-
 
 @keyframes TestimonialCarousel {
-    from {
-        transform: translateX(0%);
-    }
+  from {
+    transform: translateX(0%);
+  }
 
-    to {
-        transform: translateX(-100%);
-    }
+  to {
+    transform: translateX(-100%);
+  }
 }
-
 
 .TestimonialCarouselAnimation {
-    animation: TestimonialCarousel 5s linear infinite;
+  animation: TestimonialCarousel 5s linear infinite;
 }
-
 
 .Shiny-effect-dark {
-    position: absolute;
-    top: 40%;
-    left: 0%;
-    z-index: 0;
-    border-radius: 100%;
-    height: 50%;
-    width: 100%;
-    background-color: var(--color-primary-200);
-    background-repeat: no-repeat;
-    object-fit: cover;
-    filter: blur(200px);
-    overflow: hidden;
+  position: absolute;
+  top: 40%;
+  left: 0%;
+  z-index: 0;
+  border-radius: 100%;
+  height: 50%;
+  width: 100%;
+  background-color: var(--color-primary-200);
+  background-repeat: no-repeat;
+  object-fit: cover;
+  filter: blur(200px);
+  overflow: hidden;
 }
 
-
 .Shiny-effect-light {
-    position: absolute;
-    top: 40%;
-    left: 0%;
-    z-index: -1;
-    border-radius: 100%;
-    height: 10rem;
-    width: 80vw;
-    background-color: var(--color-primary-800);
-    background-repeat: no-repeat;
-    object-fit: cover;
-    filter: blur(125px);
+  position: absolute;
+  top: 40%;
+  left: 0%;
+  z-index: -1;
+  border-radius: 100%;
+  height: 10rem;
+  width: 80vw;
+  background-color: var(--color-primary-800);
+  background-repeat: no-repeat;
+  object-fit: cover;
+  filter: blur(125px);
 }
 
 .Shiny-effect-light-heading {
-    position: absolute;
-    top: 30%;
-    left: auto;
-    z-index: -1;
-    border-radius: 100%;
-    height: 5rem;
-    width: 50vw;
-    background-color: var(--color-primary-800);
-    background-repeat: no-repeat;
-    object-fit: cover;
-    filter: blur(60px);
+  position: absolute;
+  top: 30%;
+  left: auto;
+  z-index: -1;
+  border-radius: 100%;
+  height: 5rem;
+  width: 50vw;
+  background-color: var(--color-primary-800);
+  background-repeat: no-repeat;
+  object-fit: cover;
+  filter: blur(60px);
 }
 
-@media (min-width:1440px) {
-    .Shiny-effect-light {
-        width: 80rem;
-    }
+@media (min-width: 1440px) {
+  .Shiny-effect-light {
+    width: 80rem;
+  }
 
-    .Shiny-effect-light-heading {
-        width: 50rem;
-    }
+  .Shiny-effect-light-heading {
+    width: 50rem;
+  }
 }
 
 @keyframes marquee {
-    0% {
-        transform: translateX(0);
-    }
+  0% {
+    transform: translateX(0);
+  }
 
-    100% {
-        transform: translateX(-50%);
-    }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes marquee-reverse {
-    0% {
-        transform: translateX(-50%);
-    }
+  0% {
+    transform: translateX(-50%);
+  }
 
-    100% {
-        transform: translateX(0);
-    }
+  100% {
+    transform: translateX(0);
+  }
 }
 
 .animate-marquee {
-    animation: marquee 35s linear infinite;
+  animation: marquee 35s linear infinite;
 }
 
 .animate-marquee-reverse {
-    animation: marquee-reverse 35s linear infinite;
+  animation: marquee-reverse 35s linear infinite;
 }
 
-/* ---------- Accessibility ---------- */
-
-/* Visible focus ring for keyboard users. */
 :focus-visible {
-    outline: 3px solid var(--color-primary-600);
-    outline-offset: 3px;
-    border-radius: 6px;
+  outline: 3px solid var(--color-primary-600);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 .footer :focus-visible {
-    outline-color: var(--color-secondary-400);
+  outline-color: var(--color-secondary-400);
 }
 
-/* Respect the "reduce motion" system setting. */
 @media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

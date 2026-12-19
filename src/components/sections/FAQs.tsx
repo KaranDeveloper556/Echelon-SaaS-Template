@@ -14,14 +14,12 @@ const FAQs = () => {
   return (
     <section className="relative w-full overflow-hidden px-4 py-16 sm:px-6 lg:px-8">
       <div className="relative z-10 mx-auto max-w-5xl">
-        {/* Header */}
         <SectionHeading
           label={faqs.label}
           heading={faqs.heading}
           description={faqs.description}
         />
 
-        {/* Category Tabs */}
         <div
           role="tablist"
           aria-label={faqs.label}
@@ -53,7 +51,6 @@ const FAQs = () => {
           })}
         </div>
 
-        {/* FAQ Items */}
         <div
           id={`${baseId}-panel`}
           role="tabpanel"
