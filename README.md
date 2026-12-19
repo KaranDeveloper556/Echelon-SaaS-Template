@@ -2,6 +2,8 @@
 
 A modern, animated marketing website for a SaaS product, built with **React 19, TypeScript, Vite 7, Tailwind CSS 4, GSAP and Lenis**.
 
+**Live demo:** [echelon-kdevs.netlify.app](https://echelon-kdevs.netlify.app/)
+
 **Pages:** Home · About · Features · Pricing · Contact · Privacy Policy · Terms · 404
 
 **Highlights**
@@ -102,14 +104,14 @@ All in the `settings` section of `siteContent.ts`:
 
 | Setting               | What to set                                                                    |
 | --------------------- | ------------------------------------------------------------------------------ |
-| `siteUrl`             | Your real domain, e.g. `https://www.yourproduct.com`                           |
+| `siteUrl`             | Your live address, e.g. `https://www.yourproduct.com` (no trailing slash)      |
 | `signupUrl`           | Your app's sign-up page. Pricing buttons add `?plan=starter` (or team/growth)  |
 | `getStartedUrl`       | Where "Get Started" and "Join Now" go (default: the Pricing page)              |
 | `demoVideoUrl`        | A YouTube/Vimeo **embed** URL or an `.mp4` link. Empty shows the screenshot tour |
 | `contactFormEndpoint` | Where contact messages are sent (see below). Empty means demo mode             |
 | `newsletterEndpoint`  | Where newsletter signups are sent. Empty means demo mode                       |
 
-Also replace `https://www.echelon.com` with your domain in **`index.html`**, **`public/robots.txt`** and **`public/sitemap.xml`**, and replace `public/og-image.jpg` (1200×630) and `public/favicon.png` with your own.
+The demo is set up for `https://echelon-kdevs.netlify.app`. When you move to your own domain, also replace that address in **`index.html`**, **`public/robots.txt`** and **`public/sitemap.xml`**, and replace `public/og-image.jpg` (1200×630) and `public/favicon.png` with your own.
 
 ### Receiving contact form messages
 
@@ -142,7 +144,7 @@ Change the hex values to rebrand the whole site.
 Run `npm run build` and upload the `dist/` folder to any static host.
 
 - **Vercel**: import the project. `vercel.json` is included, so refreshing on any page works.
-- **Netlify**: build command `npm run build`, publish directory `dist`. `public/_redirects` is included.
+- **Netlify** (used for the [live demo](https://echelon-kdevs.netlify.app/)): build command `npm run build`, publish directory `dist`. `public/_redirects` is included.
 - **Other hosts** (Apache, Nginx, cPanel, S3): configure the host to serve `index.html` for unknown paths. Otherwise refreshing `/pricing` shows the host's own 404 page.
 
 ---

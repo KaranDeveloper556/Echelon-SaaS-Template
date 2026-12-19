@@ -51,7 +51,7 @@ export const siteContent = {
   /* ------------------------------------------------------- SITE SETTINGS --- */
   settings: {
     // Your live website address (no trailing slash). Used for SEO tags.
-    siteUrl: "https://www.echelon.com",
+    siteUrl: "https://echelon-kdevs.netlify.app",
 
     // Hero "Get Started" button and the closing "Join Now" banner.
     getStartedUrl: "/pricing",

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.echelon.com/sitemap.xml
+Sitemap: https://echelon-kdevs.netlify.app/sitemap.xml
